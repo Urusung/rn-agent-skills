@@ -33,9 +33,14 @@ rg -n --glob '*.{ts,tsx}' '<Pressable|accessibility(Role|Label|State)' <review-f
 
 ## Navigation
 
-- Props-free Navigator and Screen wrappers should use `React.memo`.
+- Props-free Navigator and Screen wrappers should use `React.memo` (unless React Compiler is active).
 - Verify typed route params, optional/missing param fallbacks (especially from deep links or push notifications), navigation listener cleanup, and protection against duplicate pushes or navigating from unmounted/blurred screens.
 - Respect layer boundaries between app shells, feature modules, and shared code.
+- **When `expo-router` is used**:
+  - Check `_layout.tsx` `unstable_settings` (`initialRouteName`) so deep links into nested routes still have a valid back stack.
+  - Check `router.back()` vs `router.canGoBack()` / fallback route when a screen can open directly from a deep link or cold-start notification.
+  - Distinguish `router.replace`, `router.dismiss`, and `router.dismissAll` across modal/formSheet stacks so closing does not leave orphaned screens or wipe unintended history.
+  - Normalize `useLocalSearchParams` values (`string | string[] | undefined`) before parsing numbers/IDs or passing them into API calls.
 
 ## Modals and Bottom Sheets
 
@@ -48,12 +53,12 @@ rg -n --glob '*.{ts,tsx}' '<Pressable|accessibility(Role|Label|State)' <review-f
 rg -n --glob '*.{ts,tsx}' '\bModal\b|BackHandler|goBack\(\)|dismiss\(' <review-files>
 ```
 
-## Keyboard, Safe Area, and Layout
+## Keyboard, Safe Area, and Edge-to-Edge Layout
 
 - When `react-native-keyboard-controller` is installed, prefer its `KeyboardAvoidingView` (`behavior="padding"`) or keyboard hooks consistently instead of mixing core RN `KeyboardAvoidingView`.
-- Check existing header and `SafeAreaProvider` inset handling before adding manual `paddingTop`/`paddingBottom` to prevent double insets or clipped footers on notched iOS devices and Android edge-to-edge navigation bars.
+- **Android 15+ Edge-to-Edge**: Assume translucent edge-to-edge status and navigation bars on Android. Verify bottom CTAs, sticky footers, tab bars, and bottom-sheet actions apply bottom safe-area insets (`useSafeAreaInsets().bottom`) without overlapping the 3-button or gesture navigation bar, and avoid double top insets when a native header already accounts for the status bar.
 - Check dynamic-height inputs or expandable panels placed as flex siblings of scrollable lists for Android layout cascades.
-- Ensure keyboard dismiss, focus transitions, and Android back presses preserve modal and navigation state.
+- Ensure keyboard dismiss, focus transitions, and Android hardware back presses preserve modal and navigation state.
 
 ```bash
 rg -n --glob '*.{ts,tsx}' 'KeyboardAvoidingView|useSafeAreaInsets|paddingTop|paddingBottom' <review-files>

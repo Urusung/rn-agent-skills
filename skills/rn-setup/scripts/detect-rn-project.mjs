@@ -234,6 +234,22 @@ function detectNewArchitecture(rootDir, appDirs, rnVersion) {
   return "unknown";
 }
 
+function detectReactCompiler(rootDir, appDirs, mergedDeps) {
+  for (const dir of appDirs) {
+    const appJson = readJsonSafe(path.join(dir, "app.json"));
+    if (appJson?.expo?.experiments?.reactCompiler === true) return true;
+    for (const cfgName of ["babel.config.js", "babel.config.cjs", "babel.config.mjs", "babel.config.ts"]) {
+      const babelText = readTextSafe(path.join(dir, cfgName));
+      if (babelText.includes("babel-plugin-react-compiler")) return true;
+    }
+  }
+  for (const cfgName of ["babel.config.js", "babel.config.cjs", "babel.config.mjs", "babel.config.ts"]) {
+    const babelText = readTextSafe(path.join(rootDir, cfgName));
+    if (babelText.includes("babel-plugin-react-compiler")) return true;
+  }
+  return Boolean(mergedDeps["babel-plugin-react-compiler"]);
+}
+
 function pickScript(scripts, candidates, prefix) {
   if (!scripts || typeof scripts !== "object") return null;
   for (const key of candidates) {
@@ -346,6 +362,7 @@ export function detectRnProject(rootDirInput) {
   const framework = detectFramework(rootDir, layout, apps, mergedDeps);
   const appDirs = apps.map((a) => path.join(rootDir, a.path));
   const newArchitecture = detectNewArchitecture(rootDir, appDirs, versions.reactNative);
+  const reactCompiler = detectReactCompiler(rootDir, appDirs, mergedDeps);
 
   const stack = {};
   for (const [category, packages] of Object.entries(STACK_DETECTORS)) {
@@ -416,6 +433,7 @@ export function detectRnProject(rootDirInput) {
     framework,
     versions,
     newArchitecture,
+    reactCompiler,
     apps: apps.map(({ name, path: appPath, typecheck }) => ({
       name,
       path: appPath,
@@ -459,6 +477,7 @@ export function detectRnProject(rootDirInput) {
       framework,
       versions,
       newArchitecture,
+      reactCompiler,
       apps,
       sharedPackages,
       sourceRoots,
@@ -510,7 +529,7 @@ function formatSummary(report) {
     "# RN Project Detection Summary",
     "",
     `- Layout: ${detected.layout} (${detected.packageManager})`,
-    `- Framework: ${detected.framework} (New Architecture: ${detected.newArchitecture})`,
+    `- Framework: ${detected.framework} (New Architecture: ${detected.newArchitecture}, React Compiler: ${detected.reactCompiler})`,
     `- Versions: expo=${detected.versions.expo ?? "none"}, react-native=${detected.versions.reactNative ?? "none"}, react=${detected.versions.react ?? "none"}, typescript=${detected.versions.typescript ?? "none"}`,
     `- Apps: ${detected.apps.map((a) => `${a.name} (${a.path})`).join(", ") || "none"}`,
     `- Managed native dirs excluded from review: ${detected.managedNativeDirs.join(", ") || "none (native dirs kept in scope)"}`,

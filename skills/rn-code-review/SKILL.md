@@ -39,7 +39,7 @@ If `.agents/rn-skills.json` is absent, use sensible React Native defaults (singl
 
 ## Agent Compatibility
 
-Codex, Claude Code, Gemini, and Cursor share the same instructions, references, and scripts. Replace `<skills-dir>` below with the installed skills directory (typically `.agents/skills` or `.claude/skills`). When `rg` is unavailable on `PATH`, substitute `git grep -n` or `grep -rn` with equivalent flags.
+Codex, Claude Code, Gemini, and Cursor share the same instructions, references, and scripts. Resolve `<skills-dir>` from the directory containing this `SKILL.md` (project `.agents/skills` / `.claude/skills`, or global `~/.agents/skills` / `~/.claude/skills`). When `rg` is unavailable on `PATH`, substitute `git grep -n` or `grep -rn` with equivalent flags.
 
 | Step | Codex | Claude Code | Gemini / Cursor |
 |---|---|---|---|

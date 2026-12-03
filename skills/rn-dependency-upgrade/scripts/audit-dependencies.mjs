@@ -584,23 +584,100 @@ function fetchDistTags(pkgNames) {
   return tags;
 }
 
+export function parseYarnOutdatedJson(output) {
+  const result = {};
+  for (const line of String(output ?? "").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("{")) continue;
+    let parsed;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch {
+      continue;
+    }
+    if (parsed.type === "table" && Array.isArray(parsed.data?.body)) {
+      for (const row of parsed.data.body) {
+        const [name, current, wanted, latest, packageType] = row;
+        if (!name || !current || !latest) continue;
+        result[name] = {
+          current,
+          wanted: wanted ?? latest,
+          latest,
+          dependencyType: packageType || "dependencies",
+        };
+      }
+    }
+  }
+  return result;
+}
+
+export function parseBunOutdatedText(output) {
+  const result = {};
+  for (const line of String(output ?? "").split(/\r?\n/)) {
+    // Matches "| pkgName (dev) | 1.0.0 | 1.1.0 | 1.2.0 |" rows from `bun outdated`.
+    const match = line.match(/^\|\s*([^|\s][^|]*?)\s*\|\s*(\d[^|\s]*)\s*\|\s*(\d[^|\s]*)\s*\|\s*(\d[^|\s]*)\s*\|/);
+    if (!match) continue;
+    const rawName = match[1].trim();
+    const isDev = /\(dev\)$/.test(rawName);
+    const name = rawName.replace(/\s*\((?:dev|peer|optional)\)$/, "").trim();
+    if (!name || name === "Package") continue;
+    result[name] = {
+      current: match[2].trim(),
+      wanted: match[3].trim(),
+      latest: match[4].trim(),
+      dependencyType: isDev ? "devDependencies" : "dependencies",
+    };
+  }
+  return result;
+}
+
 function runOutdated(rootDir, packageManager, isMonorepo, errors) {
-  let res;
   if (packageManager === "pnpm") {
     const args = isMonorepo ? ["outdated", "-r", "--format", "json"] : ["outdated", "--format", "json"];
-    res = runCmd("pnpm", args, { cwd: rootDir });
-  } else {
-    res = runCmd("npm", ["outdated", "--json"], { cwd: rootDir });
+    const res = runCmd("pnpm", args, { cwd: rootDir });
+    const jsonStart = res.stdout.indexOf("{");
+    if (jsonStart >= 0) {
+      try {
+        return JSON.parse(res.stdout.slice(jsonStart));
+      } catch (err) {
+        errors.push(`pnpm outdated JSON parse failed: ${err.message}`);
+      }
+    } else if (!res.ok && res.stderr) {
+      errors.push(`pnpm outdated error: ${res.stderr.slice(0, 200)}`);
+    }
+    return {};
   }
+
+  if (packageManager === "yarn") {
+    const res = runCmd("yarn", ["outdated", "--json"], { cwd: rootDir });
+    const parsed = parseYarnOutdatedJson(res.stdout);
+    if (Object.keys(parsed).length > 0) return parsed;
+    if (!res.ok && res.stderr && !res.stdout.includes('"type":"table"')) {
+      errors.push(`yarn outdated error (if using Yarn Berry, run yarn upgrade-interactive or npm outdated): ${res.stderr.slice(0, 200)}`);
+    }
+    return parsed;
+  }
+
+  if (packageManager === "bun") {
+    const res = runCmd("bun", ["outdated"], { cwd: rootDir });
+    const parsed = parseBunOutdatedText(res.stdout);
+    if (Object.keys(parsed).length > 0) return parsed;
+    if (!res.ok && res.stderr) {
+      errors.push(`bun outdated error: ${res.stderr.slice(0, 200)}`);
+    }
+    return parsed;
+  }
+
+  const res = runCmd("npm", ["outdated", "--json"], { cwd: rootDir });
   const jsonStart = res.stdout.indexOf("{");
   if (jsonStart >= 0) {
     try {
       return JSON.parse(res.stdout.slice(jsonStart));
     } catch (err) {
-      errors.push(`${packageManager} outdated JSON parse failed: ${err.message}`);
+      errors.push(`npm outdated JSON parse failed: ${err.message}`);
     }
   } else if (!res.ok && res.stderr) {
-    errors.push(`${packageManager} outdated error: ${res.stderr.slice(0, 200)}`);
+    errors.push(`npm outdated error: ${res.stderr.slice(0, 200)}`);
   }
   return {};
 }
@@ -614,6 +691,10 @@ function runExpoTool(rootDir, appRelPath, packageManager, toolArgs) {
   if (packageManager === "yarn") {
     const args = appRelPath === "." ? toolArgs : ["--cwd", appRelPath, ...toolArgs];
     return runCmd("yarn", args, { cwd: rootDir, env });
+  }
+  if (packageManager === "bun") {
+    const cwd = appRelPath === "." ? rootDir : path.join(rootDir, appRelPath);
+    return runCmd("bunx", toolArgs, { cwd, env });
   }
   const cwd = appRelPath === "." ? rootDir : path.join(rootDir, appRelPath);
   return runCmd("npx", ["--no-install", ...toolArgs], { cwd, env });

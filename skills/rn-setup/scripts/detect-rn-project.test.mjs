@@ -39,7 +39,7 @@ test("detects a single-app Expo CNG project with Expo Router and honest script g
   });
   repo.write("package-lock.json", "{}");
   repo.write(".gitignore", "node_modules/\n/ios\n/android\n");
-  repo.write("app.json", { expo: { name: "MyApp", newArchEnabled: true } });
+  repo.write("app.json", { expo: { name: "MyApp", newArchEnabled: true, experiments: { reactCompiler: true } } });
   repo.write("app/_layout.tsx", "export default function Layout() { return null; }\n");
   repo.write("components/Button.tsx", "export const Button = () => null;\n");
 
@@ -48,6 +48,8 @@ test("detects a single-app Expo CNG project with Expo Router and honest script g
   assert.equal(report.detected.layout, "single-app");
   assert.equal(report.detected.framework, "expo-cng");
   assert.equal(report.detected.newArchitecture, true);
+  assert.equal(report.detected.reactCompiler, true);
+  assert.equal(report.suggestedConfig.reactCompiler, true);
   assert.deepEqual(report.detected.managedNativeDirs, ["ios", "android"]);
   assert.deepEqual(report.detected.stack.navigation, ["expo-router"]);
   assert.deepEqual(report.detected.stack.images, ["expo-image"]);
@@ -79,6 +81,7 @@ test("detects a bare React Native project and keeps native folders reviewable", 
   assert.equal(report.detected.layout, "single-app");
   assert.equal(report.detected.framework, "bare-rn");
   assert.equal(report.detected.newArchitecture, true);
+  assert.equal(report.detected.reactCompiler, false);
   assert.deepEqual(report.detected.managedNativeDirs, []);
   assert.ok(report.detected.sourceRoots.includes("ios"));
   assert.ok(report.detected.sourceRoots.includes("android"));

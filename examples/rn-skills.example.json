@@ -10,6 +10,7 @@
     "typescript": "5.9.2"
   },
   "newArchitecture": true,
+  "reactCompiler": false,
   "apps": [
     {
       "name": "consumer",

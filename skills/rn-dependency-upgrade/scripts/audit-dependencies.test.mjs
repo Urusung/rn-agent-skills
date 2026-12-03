@@ -6,8 +6,10 @@ import {
   extractPatchedFiles,
   formatMarkdownReport,
   getBumpType,
+  parseBunOutdatedText,
   parseExpoInstallCheckOutput,
   parsePatchFilename,
+  parseYarnOutdatedJson,
 } from "./audit-dependencies.mjs";
 
 test("parsePatchFilename handles scoped, unscoped, and prerelease suffixes", () => {
@@ -182,4 +184,35 @@ test("formatMarkdownReport renders all tiers, worktree warning, and patch diff s
   assert.match(md, /expo-image/);
   assert.match(md, /ios\/ImageView\.swift/);
   assert.match(md, /isolated worktree/);
+});
+
+test("parseYarnOutdatedJson and parseBunOutdatedText parse yarn NDJSON and bun tables", () => {
+  const yarnOut = [
+    JSON.stringify({ type: "info", data: "Color legend" }),
+    JSON.stringify({
+      type: "table",
+      data: {
+        head: ["Package", "Current", "Wanted", "Latest", "Package Type"],
+        body: [
+          ["zustand", "5.0.0", "5.0.5", "5.0.8", "dependencies"],
+          ["typescript", "5.8.0", "5.9.0", "6.0.0", "devDependencies"],
+        ],
+      },
+    }),
+  ].join("\n");
+  assert.deepEqual(parseYarnOutdatedJson(yarnOut), {
+    zustand: { current: "5.0.0", wanted: "5.0.5", latest: "5.0.8", dependencyType: "dependencies" },
+    typescript: { current: "5.8.0", wanted: "5.9.0", latest: "6.0.0", dependencyType: "devDependencies" },
+  });
+
+  const bunOut = [
+    "| Package | Current | Update | Latest |",
+    "| --- | --- | --- | --- |",
+    "| expo-image | 3.0.1 | 3.0.4 | 3.0.4 |",
+    "| typescript (dev) | 5.8.0 | 5.9.2 | 5.9.2 |",
+  ].join("\n");
+  assert.deepEqual(parseBunOutdatedText(bunOut), {
+    "expo-image": { current: "3.0.1", wanted: "3.0.4", latest: "3.0.4", dependencyType: "dependencies" },
+    typescript: { current: "5.8.0", wanted: "5.9.2", latest: "5.9.2", dependencyType: "devDependencies" },
+  });
 });

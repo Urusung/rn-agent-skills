@@ -16,7 +16,7 @@ Respond in the user's language while keeping code identifiers, file paths, and c
 
 ## Phase 1 — Read-Only Audit
 
-1. Run the bundled zero-dependency auditor from the repository root (replace `<skills-dir>` with where `rn-agent-skills` is installed):
+1. Run the bundled zero-dependency auditor from the repository root (resolve `<skills-dir>` from the directory containing this `SKILL.md`—project `.agents/skills` / `.claude/skills`, or global `~/.agents/skills` / `~/.claude/skills`):
 
 ```bash
 node <skills-dir>/rn-dependency-upgrade/scripts/audit-dependencies.mjs

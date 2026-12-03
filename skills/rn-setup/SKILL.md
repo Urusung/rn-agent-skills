@@ -24,7 +24,7 @@ Codex, Claude Code, Gemini, and Cursor share the same skill files and helper scr
 
 ### 1. Run Read-Only Project Detection
 
-Run the bundled zero-dependency scanner from the repository root (replace `<skills-dir>` with where `rn-agent-skills` is installed, typically `.agents/skills` or `.claude/skills`):
+Run the bundled zero-dependency scanner from the repository root (resolve `<skills-dir>` from the directory containing this `SKILL.md`—e.g. `.agents/skills`, `.claude/skills`, or global `~/.agents/skills` / `~/.claude/skills`):
 
 ```bash
 node <skills-dir>/rn-setup/scripts/detect-rn-project.mjs --json
