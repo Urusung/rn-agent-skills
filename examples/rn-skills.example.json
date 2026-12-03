@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "packageManager": "pnpm",
+  "layout": "monorepo",
+  "framework": "expo-cng",
+  "versions": {
+    "expo": "54.0.14",
+    "reactNative": "0.81.4",
+    "react": "19.1.0",
+    "typescript": "5.9.2"
+  },
+  "newArchitecture": true,
+  "apps": [
+    {
+      "name": "consumer",
+      "path": "apps/consumer",
+      "typecheck": "pnpm run typecheck:consumer"
+    },
+    {
+      "name": "studio",
+      "path": "apps/studio",
+      "typecheck": "pnpm run typecheck:studio"
+    }
+  ],
+  "sharedPackages": ["packages/shared"],
+  "sourceRoots": ["apps", "packages", "plugins", "patches"],
+  "managedNativeDirs": ["apps/*/ios", "apps/*/android"],
+  "stack": {
+    "navigation": ["@react-navigation/native-stack", "@react-navigation/bottom-tabs"],
+    "animation": [
+      "react-native-reanimated",
+      "react-native-worklets",
+      "react-native-gesture-handler",
+      "expo-haptics"
+    ],
+    "lists": ["@shopify/flash-list"],
+    "images": ["expo-image"],
+    "state": ["zustand", "@tanstack/react-query"],
+    "keyboard": ["react-native-keyboard-controller"],
+    "sheets": ["@gorhom/bottom-sheet"],
+    "styling": ["StyleSheet"],
+    "i18n": ["i18next", "react-i18next"],
+    "firebase": false,
+    "eas": true
+  },
+  "scripts": {
+    "typecheck": "pnpm run typecheck",
+    "lint": null,
+    "test": "pnpm run test",
+    "boundaries": "pnpm run boundaries",
+    "uiCheck": "pnpm run ui:check"
+  },
+  "docs": {
+    "rules": "AGENTS.md",
+    "design": "DESIGN.md"
+  },
+  "designSystem": {
+    "motionTokensPath": "packages/shared/src/theme/animation.ts"
+  },
+  "review": {
+    "includePrefixes": ["apps/", "packages/", "patches/", "plugins/", "scripts/"],
+    "excludePatterns": [],
+    "generatedLocalePatterns": ["(^|/)(locales|translations)/[^/]+\\.json$"],
+    "forbiddenPatterns": ["TouchableOpacity", "TouchableHighlight", "TouchableWithoutFeedback"]
+  },
+  "commit": {
+    "language": "match-git-log",
+    "excludeFiles": ["AGENTS.md"],
+    "requireReviewForRn": true
+  },
+  "stateFile": ".agents/state/dev-loop.md"
+}

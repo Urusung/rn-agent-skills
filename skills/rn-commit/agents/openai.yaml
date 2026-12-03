@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN Commit"
+  short_description: "Group React Native changes into atomic commits with index preservation and pre-commit review."
+  default_prompt: "Use $rn-commit to analyze the current changes and propose clean atomic commit groups."

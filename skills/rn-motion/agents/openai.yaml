@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN Motion"
+  short_description: "Reanimated 4, Worklets, Gesture Handler 3, and haptics guide with Android performance and Reduce Motion first."
+  default_prompt: "Use $rn-motion to design or refine this React Native animation, gesture, or haptic interaction."

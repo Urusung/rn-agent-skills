@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN Performance"
+  short_description: "Diagnose React Native startup, jank, streaming render costs, and memory leaks with evidence-based profiling."
+  default_prompt: "Use $rn-performance to diagnose this React Native performance bottleneck and plan measurements."

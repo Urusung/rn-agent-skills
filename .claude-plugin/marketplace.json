@@ -1,0 +1,24 @@
+{
+  "name": "rn-agent-skills",
+  "owner": {
+    "name": "Urusung"
+  },
+  "description": "Production-grade AI agent skills and deterministic Node helpers for React Native and Expo apps.",
+  "plugins": [
+    {
+      "name": "rn-agent-skills",
+      "source": "./",
+      "description": "Core React Native & Expo skill pack: rn-setup, rn-dev-loop, rn-code-review, rn-motion, rn-performance, rn-dependency-upgrade, and rn-commit.",
+      "version": "1.0.0",
+      "skills": [
+        "./skills/rn-setup",
+        "./skills/rn-dev-loop",
+        "./skills/rn-code-review",
+        "./skills/rn-motion",
+        "./skills/rn-performance",
+        "./skills/rn-dependency-upgrade",
+        "./skills/rn-commit"
+      ]
+    }
+  ]
+}

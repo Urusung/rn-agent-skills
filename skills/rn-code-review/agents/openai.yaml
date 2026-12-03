@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN Code Review"
+  short_description: "Read-only React Native & Expo code review with independent judging and deterministic scripts."
+  default_prompt: "Use $rn-code-review to perform a read-only review of the current React Native changes."

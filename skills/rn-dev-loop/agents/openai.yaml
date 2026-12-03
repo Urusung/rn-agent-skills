@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN Dev Loop"
+  short_description: "End-to-end React Native & Expo workflow router with playbooks, self-review, and validation gates."
+  default_prompt: "Use $rn-dev-loop to plan, implement, self-review, and validate this React Native task."

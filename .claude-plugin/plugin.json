@@ -1,0 +1,16 @@
+{
+  "name": "rn-agent-skills",
+  "version": "1.0.0",
+  "description": "Production-grade AI agent skills and deterministic helper scripts for React Native and Expo workflows (setup, dev loop, read-only code review, Reanimated motion, performance profiling, dependency auditing, and safe commit grouping).",
+  "license": "MIT",
+  "keywords": [
+    "react-native",
+    "expo",
+    "agent-skills",
+    "code-review",
+    "reanimated",
+    "performance",
+    "dev-loop"
+  ],
+  "skills": "./skills/"
+}

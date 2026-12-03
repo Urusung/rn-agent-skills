@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN Setup"
+  short_description: "Scan a React Native or Expo repo and configure .agents/rn-skills.json and AGENTS.md."
+  default_prompt: "Use $rn-setup to inspect this React Native repository and configure .agents/rn-skills.json."

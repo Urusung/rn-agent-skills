@@ -1,0 +1,29 @@
+{
+  "name": "rn-agent-skills",
+  "version": "1.0.0",
+  "description": "Production-grade AI agent skills and deterministic helper scripts for React Native and Expo engineering workflows.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"skills/*/scripts/*.test.mjs\" \"scripts/*.test.mjs\"",
+    "check:links": "node scripts/check-links.mjs",
+    "check:sanitize": "node scripts/check-sanitization.mjs",
+    "check": "npm run test && npm run check:links && npm run check:sanitize"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "gemini",
+    "cursor",
+    "code-review",
+    "reanimated",
+    "performance"
+  ]
+}

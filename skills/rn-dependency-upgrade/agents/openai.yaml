@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN Dependency Upgrade"
+  short_description: "Read-only React Native & Expo dependency auditor with patch upstream diffing and tiered upgrades."
+  default_prompt: "Use $rn-dependency-upgrade to run a read-only dependency and SDK upgrade feasibility audit."
