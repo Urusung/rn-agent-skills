@@ -28,7 +28,7 @@ node .agents/skills/rn-setup/scripts/detect-rn-project.mjs --json
 에이전트에서 `rn-setup`을 호출하면 저장소를 읽기 전용으로 스캔해 `.agents/rn-skills.json`을 생성합니다.
 
 - 패키지 매니저(`pnpm`, `yarn`, `npm`, `bun`)와 구조(`single-app` / `monorepo`)
-- 프레임워크(`expo-cng`, `expo-bare`, `bare-rn`), 주요 버전, New Architecture 여부
+- 프레임워크(`expo-cng`, `expo-bare`, `bare-rn`), 주요 버전, New Architecture, React Compiler 활성화 여부(`rn-code-review`의 메모이제이션 규칙 자동 분기)
 - 설치된 내비게이션, 애니메이션, 리스트, 이미지, 상태 관리, 키보드, 바텀시트, 스타일, i18n 라이브러리
 - `package.json`에 실제로 존재하는 검증 명령(`typecheck`, `lint`, `test`, `boundaries`, `uiCheck`). 없는 스크립트는 가짜로 만들지 않고 누락으로 기록합니다.
 - `managedNativeDirs`: Expo CNG가 생성하는 `ios/`·`android/`는 리뷰에서 빼고, Bare RN의 네이티브 폴더는 리뷰 범위에 남깁니다.
@@ -41,8 +41,9 @@ node .agents/skills/rn-setup/scripts/detect-rn-project.mjs --json
 - 기능 구현·버그 수정: *"`rn-dev-loop`로 중복 결제 탭 버그 수정하고 회귀 테스트랑 자체 리뷰까지 진행해 줘."*
 - 읽기 전용 PR·변경 리뷰: *"파일 수정 없이 PR #42만 `rn-code-review`로 리뷰해 줘."*
 - 패키지·패치 감사: *"`rn-dependency-upgrade`로 outdated 점검해서 OTA 안전한 패키지만 먼저 추려 줘."*
+- OTA 대상 점검·롤백: *"스토어 빌드 커밋 기준으로 `rn-ota` 스캔해서 EAS Update로 나갈 수 있는 변경만 확인해 줘."*
 
-## 포함된 스킬 (v1)
+## 포함된 스킬 (8개)
 
 | 스킬 | 역할 | 문서 |
 |---|---|---|
@@ -51,7 +52,8 @@ node .agents/skills/rn-setup/scripts/detect-rn-project.mjs --json
 | `rn-code-review` | 8개 관점(`A–H`) 수집과 반박 우선 독립 판정을 분리한 읽기 전용 코드 리뷰입니다. 소규모 변경 경량 경로, 암묵적 상태 머신 점검, 결정론적 스코프·샤딩 스크립트를 제공합니다. | [skills/rn-code-review/SKILL.md](skills/rn-code-review/SKILL.md) |
 | `rn-motion` | Reanimated 4(CSS 전환, `mass: 4` 함정, `scheduleOnRN`), Gesture Handler 3(Hook/Builder, SVG 제스처), 스크롤 연동 UI, `expo-haptics`, Reduce Motion 대응을 다룹니다. | [skills/rn-motion/SKILL.md](skills/rn-motion/SKILL.md) |
 | `rn-performance` | 중저가 Android를 우선으로 두고 시작 지연, 스크롤·입력 버벅임, 스트리밍·리스트 렌더 비용, 네이티브·JS 메모리 누수를 실측 근거로 진단합니다. | [skills/rn-performance/SKILL.md](skills/rn-performance/SKILL.md) |
-| `rn-dependency-upgrade` | Expo·RN 패키지를 4개 티어로 분류하고, `patches/*.patch` 대상 파일의 상류 버전 변경 여부와 OTA 런타임 지문 영향을 읽기 전용으로 점검합니다. | [skills/rn-dependency-upgrade/SKILL.md](skills/rn-dependency-upgrade/SKILL.md) |
+| `rn-dependency-upgrade` | `pnpm`·`npm`·`yarn`·`bun` 저장소의 Expo·RN 패키지를 4개 티어로 분류하고, `patches/*.patch` 대상 파일의 상류 버전 변경 여부와 OTA 런타임 지문 영향을 읽기 전용으로 점검합니다. | [skills/rn-dependency-upgrade/SKILL.md](skills/rn-dependency-upgrade/SKILL.md) |
+| `rn-ota` | 라이브 스토어 빌드 커밋 대비 JS 전용·네이티브 변경과 패치 hunk를 분류하고, Expo SDK 정합성 검증과 안전한 EAS Update 롤백 계획을 제공합니다. | [skills/rn-ota/SKILL.md](skills/rn-ota/SKILL.md) |
 | `rn-commit` | 기능 완결성 기준으로 커밋을 분할합니다. 세션 변경만 분리하고 범위 밖 staged 내용을 백업·복원하며, 민감 파일과 규칙 파일을 제외하고 RN 코드 리뷰를 먼저 거칩니다. | [skills/rn-commit/SKILL.md](skills/rn-commit/SKILL.md) |
 
 ## 내장 Node.js 보조 스크립트
@@ -66,6 +68,8 @@ node .agents/skills/rn-setup/scripts/detect-rn-project.mjs --json
 | [review-ledger.mjs](skills/rn-code-review/scripts/review-ledger.mjs) | 대규모 변경을 기능 단위 샤드로 분할하고, 소규모 변경 경로 대상 여부와 전 파일 리뷰 커버리지를 검증합니다. |
 | [score-state-signals.mjs](skills/rn-code-review/scripts/score-state-signals.mjs) | 암묵적 상태 머신 신호 밀도로 TS/TSX 파일의 점검 우선순위를 정렬합니다. |
 | [audit-dependencies.mjs](skills/rn-dependency-upgrade/scripts/audit-dependencies.mjs) | outdated RN·Expo 패키지를 Tier 1~4로 분류하고 로컬 `patches/*.patch` 파일의 상류 diff를 확인합니다. |
+| [scan-native-changes.mjs](skills/rn-ota/scripts/scan-native-changes.mjs) | 스토어 빌드 기준선과 소스의 차이를 JS 전용·네이티브·패치 hunk 단위로 분류하고 Expo SDK 불일치를 차단합니다. |
+| [rollback-plan.mjs](skills/rn-ota/scripts/rollback-plan.mjs) | EAS Update 채널·런타임 이력을 읽기 전용으로 조회해 `update:republish` 또는 `update:roll-back-to-embedded` 명령을 생성합니다. |
 
 ## 에이전트 호환성
 
@@ -89,7 +93,6 @@ npm run check
 
 - `rn-device-qa` — 시뮬레이터·에뮬레이터·실기기 검증 워크플로우
 - `rn-release` — 스토어 빌드·제출·릴리스 노트 어댑터
-- `rn-ota` — 라이브 바이너리 호환 OTA 배포·롤백 워크플로우
 - `rn-wiki` — 저장소 로컬 지식 베이스 관리
 
 ## 라이선스

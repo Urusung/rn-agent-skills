@@ -3,7 +3,7 @@
 Classify build vs OTA eligibility and verify release readiness for React Native and Expo apps. Copy these numbered steps into your task list before task-specific items.
 
 1. Require an explicit target app (in monorepos), release channel/track, and platform (`ios` / `android`) before any release action; never infer targets from the current working directory.
-2. Classify the diff against the live store binary's baseline before recommending an OTA update (e.g., EAS Update):
+2. Classify the diff against the live store binary's baseline before recommending an OTA update (use [rn-ota](../../rn-ota/SKILL.md) and its bundled `scan-native-changes.mjs` / `rollback-plan.mjs` scripts for Expo / EAS Update):
    - **OTA-eligible**: Pure JavaScript, TypeScript, and JS-bundled asset changes whose native runtime version / fingerprint matches the live store binary.
    - **Store / native build required**: Any change to native dependencies, lockfile native versions, Expo config plugins, `app.json`, `app.config.*`, `eas.json`, `ios/`, `android/`, native patches (`patches/`), `runtimeVersion`, entitlements/permissions, or build-time native assets/fonts.
 3. Verify release safety prerequisites before building or publishing:

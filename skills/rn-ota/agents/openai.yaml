@@ -1,0 +1,4 @@
+interface:
+  display_name: "RN OTA"
+  short_description: "Classify JS vs native diffs, validate runtime fingerprints, and plan safe EAS Update rollbacks."
+  default_prompt: "Use $rn-ota to classify OTA eligibility against the live store build commit or plan a safe rollback."

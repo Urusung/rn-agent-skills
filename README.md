@@ -29,7 +29,7 @@ node .agents/skills/rn-setup/scripts/detect-rn-project.mjs --json
 
 Or invoke `$rn-setup` / `rn-setup` in your coding agent. It scans your repo read-only and generates `.agents/rn-skills.json` with:
 - Package manager (`pnpm`, `yarn`, `npm`, `bun`) and layout (`single-app` vs `monorepo`)
-- Framework (`expo-cng`, `expo-bare`, `bare-rn`), core versions, and New Architecture status
+- Framework (`expo-cng`, `expo-bare`, `bare-rn`), core versions, New Architecture, and React Compiler status (auto-adapting `rn-code-review` memoization rules)
 - Installed navigation, animation, list, image, state, keyboard, sheet, styling, and i18n libraries
 - Real validation scripts from `package.json` (`typecheck`, `lint`, `test`, `boundaries`, `uiCheck`)—reporting missing scripts honestly instead of inventing fake commands
 - `managedNativeDirs` so Expo CNG prebuild outputs are excluded from reviews while bare RN native folders stay in scope
@@ -42,8 +42,9 @@ Every `rn-*` skill reads `.agents/rn-skills.json` automatically (and still works
 - Build or fix with full gates: *"Use `rn-dev-loop` to fix the duplicate purchase tap bug and verify with a regression test."*
 - Read-only PR / diff review: *"Run `rn-code-review` on PR #42 without modifying any files."*
 - Dependency & patch audit: *"Run `rn-dependency-upgrade` read-only and show which updates are OTA-safe."*
+- OTA eligibility or rollback: *"Run `rn-ota` against our live store build commit to check what can ship via EAS Update."*
 
-## Included Skills (v1)
+## Included Skills (8)
 
 | Skill | Purpose | Entry Point |
 |---|---|---|
@@ -52,7 +53,8 @@ Every `rn-*` skill reads `.agents/rn-skills.json` automatically (and still works
 | `rn-code-review` | Strictly read-only review across 8 perspectives (`A–H`), refute-first independent judging, Small Change Path, implicit state-machine checks, and deterministic scope/sharding scripts | [skills/rn-code-review/SKILL.md](skills/rn-code-review/SKILL.md) |
 | `rn-motion` | Reanimated 4 (CSS transitions, `mass: 4` trap, `scheduleOnRN`), Gesture Handler 3 (hook vs builder, SVG detectors), single-driver scroll UI, `expo-haptics`, and OS Reduce Motion | [skills/rn-motion/SKILL.md](skills/rn-motion/SKILL.md) |
 | `rn-performance` | Evidence-based diagnosis for startup latency, scroll/input jank, streaming/list render costs, and native/JS memory leaks (low-end Android first) | [skills/rn-performance/SKILL.md](skills/rn-performance/SKILL.md) |
-| `rn-dependency-upgrade` | Read-only 4-tier Expo/RN dependency auditor with unpkg upstream diffing for `patches/*.patch` and OTA runtime fingerprint classification | [skills/rn-dependency-upgrade/SKILL.md](skills/rn-dependency-upgrade/SKILL.md) |
+| `rn-dependency-upgrade` | Read-only 4-tier Expo/RN dependency auditor (`pnpm`/`npm`/`yarn`/`bun`) with unpkg upstream diffing for `patches/*.patch` and OTA runtime fingerprint classification | [skills/rn-dependency-upgrade/SKILL.md](skills/rn-dependency-upgrade/SKILL.md) |
+| `rn-ota` | Live-binary OTA eligibility classifier (JS-only vs native patch hunks, Expo SDK parity check), native-path restoration workflow, and safe EAS Update rollback planner | [skills/rn-ota/SKILL.md](skills/rn-ota/SKILL.md) |
 | `rn-commit` | Functional commit grouping, session-only hunk isolation, outside-group staged index backup/restore, secret/governance exclusions, and pre-commit RN review | [skills/rn-commit/SKILL.md](skills/rn-commit/SKILL.md) |
 
 ## Deterministic Helper Scripts
@@ -66,7 +68,9 @@ All bundled scripts are zero-dependency pure Node.js ESM (`>= 20`) with unit tes
 | [filter-changed-lines.mjs](skills/rn-code-review/scripts/filter-changed-lines.mjs) | Filters `rg` / `git grep` output down to changed hunks recorded in `scope.json` |
 | [review-ledger.mjs](skills/rn-code-review/scripts/review-ledger.mjs) | Splits large reviews into feature-grouped shards, checks Small Change Path eligibility, and verifies 100% file coverage |
 | [score-state-signals.mjs](skills/rn-code-review/scripts/score-state-signals.mjs) | Ranks TS/TSX files by implicit-state-machine signal density for full-codebase audits |
-| [audit-dependencies.mjs](skills/rn-dependency-upgrade/scripts/audit-dependencies.mjs) | Classifies outdated RN/Expo packages into Tiers 1–4 and diffs local `patches/*.patch` files against upstream versions |
+| [audit-dependencies.mjs](skills/rn-dependency-upgrade/scripts/audit-dependencies.mjs) | Classifies outdated RN/Expo packages (`pnpm`/`npm`/`yarn`/`bun`) into Tiers 1–4 and diffs local `patches/*.patch` files against upstream versions |
+| [scan-native-changes.mjs](skills/rn-ota/scripts/scan-native-changes.mjs) | Splits JS-only vs native changes and patch hunks against a store binary baseline, enforces Expo SDK parity, and writes OTA restore lists |
+| [rollback-plan.mjs](skills/rn-ota/scripts/rollback-plan.mjs) | Inspects EAS Update channel/runtime history read-only and emits verified `update:republish` or `update:roll-back-to-embedded` rollback commands |
 
 ## Agent Compatibility
 
@@ -87,7 +91,6 @@ npm run check
 Planned environment-dependent extensions built on top of `.agents/rn-skills.json`:
 - `rn-device-qa` — Simulator, emulator, and physical device verification workflows
 - `rn-release` — Store build, submission, and release-note adapters
-- `rn-ota` — Live-binary-safe OTA update & rollback workflows
 - `rn-wiki` — Repository-local knowledge base maintenance
 
 ## License

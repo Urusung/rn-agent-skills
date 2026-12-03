@@ -11,6 +11,7 @@
 | [rn-motion](../../rn-motion/SKILL.md) | Reanimated 4 / Worklets, Gesture Handler 3, scroll-driven animations, SVG motion, haptics, Reduce Motion, and migrating legacy RN `Animated` |
 | [rn-performance](../../rn-performance/SKILL.md) | Startup latency, scroll/input/animation jank, streaming/list render costs, memory leak diagnosis, profiling, and before/after comparisons |
 | [rn-dependency-upgrade](../../rn-dependency-upgrade/SKILL.md) | Read-only Expo/RN dependency and SDK upgrade auditing, local patch upstream diffing, OTA fingerprint impact analysis, and tiered upgrades |
+| [rn-ota](../../rn-ota/SKILL.md) | Live-binary OTA eligibility scanning (`scan-native-changes.mjs`), native-path restoration, runtime fingerprint verification, and safe EAS Update rollbacks (`rollback-plan.mjs`) |
 | [rn-commit](../../rn-commit/SKILL.md) | Grouping session/repository changes into atomic commits while preserving outside-group staging and excluding sensitive/governance files |
 
 ## Splitting New Specialist Skills

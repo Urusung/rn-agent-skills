@@ -22,13 +22,13 @@ When instructions conflict, follow this order:
 1. User's latest explicit request.
 2. Repository rule docs (`AGENTS.md` / `CLAUDE.md` and `DESIGN.md`).
 3. Project profile (`.agents/rn-skills.json`).
-4. Targeted specialist skills (`rn-code-review`, `rn-motion`, `rn-performance`, `rn-dependency-upgrade`, `rn-commit`, `rn-setup`).
+4. Targeted specialist skills (`rn-code-review`, `rn-motion`, `rn-performance`, `rn-dependency-upgrade`, `rn-ota`, `rn-commit`, `rn-setup`).
 5. Verified code patterns in the touched feature area.
 6. This orchestration skill.
 
 ## Agent Compatibility
 
-Codex, Claude Code, Gemini, and Cursor share the same skill files. Replace `<skills-dir>` with where `rn-agent-skills` is installed (typically `.agents/skills` or `.claude/skills`).
+Codex, Claude Code, Gemini, and Cursor share the same skill files. Resolve `<skills-dir>` from the directory containing this `SKILL.md` (project `.agents/skills` / `.claude/skills`, or global `~/.agents/skills` / `~/.claude/skills`).
 
 | Step | Codex | Claude Code | Gemini / Cursor |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Group and commit through [commit.md](playbooks/commit.md) using [rn-commit](../r
 
 ### 9. Release Gate
 
-Classify store-build vs OTA eligibility through [release.md](playbooks/release.md). Never run remote builds, submissions, or OTA publishes without explicit user authorization and an explicit target app/channel.
+Classify store-build vs OTA eligibility through [release.md](playbooks/release.md) and route OTA eligibility checks, native-path restoration, publishing, and rollbacks to [rn-ota](../rn-ota/SKILL.md). Never run remote builds, submissions, or OTA publishes without explicit user authorization and an explicit target app/channel.
 
 ### 10. State & Prevention Update
 

@@ -1,6 +1,6 @@
 {
   "name": "rn-agent-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Production-grade AI agent skills and deterministic helper scripts for React Native and Expo engineering workflows.",
   "type": "module",
   "private": true,

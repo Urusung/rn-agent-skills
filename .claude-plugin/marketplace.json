@@ -8,8 +8,8 @@
     {
       "name": "rn-agent-skills",
       "source": "./",
-      "description": "Core React Native & Expo skill pack: rn-setup, rn-dev-loop, rn-code-review, rn-motion, rn-performance, rn-dependency-upgrade, and rn-commit.",
-      "version": "1.0.0",
+      "description": "Core React Native & Expo skill pack: rn-setup, rn-dev-loop, rn-code-review, rn-motion, rn-performance, rn-dependency-upgrade, rn-ota, and rn-commit.",
+      "version": "1.1.0",
       "skills": [
         "./skills/rn-setup",
         "./skills/rn-dev-loop",
@@ -17,6 +17,7 @@
         "./skills/rn-motion",
         "./skills/rn-performance",
         "./skills/rn-dependency-upgrade",
+        "./skills/rn-ota",
         "./skills/rn-commit"
       ]
     }
