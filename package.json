@@ -9,7 +9,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "node --test \"skills/*/scripts/*.test.mjs\" \"scripts/*.test.mjs\"",
+    "test": "node scripts/run-tests.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:sanitize": "node scripts/check-sanitization.mjs",
     "check": "npm run test && npm run check:links && npm run check:sanitize"
