@@ -50,7 +50,7 @@ Include only explicit current-session user acceptances or deferrals. Never impor
 
 ## Rule Check
 
-Briefly report active rule tracks, perspective candidate/refuted counts (including user-decision reclassifications), delegated vs same-context judging (or Small Change Path eligibility), and any skipped perspectives with reasons. For sharded reviews, report shard count, ledger verification result, and any unreviewed files with reasons.
+Briefly report active rule tracks, perspective candidate/refuted counts (including user-decision reclassifications), delegated vs same-context judging (or Small Change Path eligibility), Cold Read grade and separation (`Cold Read: A|B|C|skipped (<reason>)`), and any skipped perspectives with reasons. For sharded reviews, report shard count, ledger verification result, and any unreviewed files with reasons.
 
 ## Validation Handoff
 

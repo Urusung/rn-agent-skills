@@ -48,8 +48,8 @@ node .agents/skills/rn-setup/scripts/detect-rn-project.mjs --json
 | 스킬 | 역할 | 문서 |
 |---|---|---|
 | `rn-setup` | RN·Expo 저장소를 읽기 전용으로 분석해 `.agents/rn-skills.json`을 만들고, 기존 `AGENTS.md` 연동과 멀티 에이전트 링크를 점검합니다. | [skills/rn-setup/SKILL.md](skills/rn-setup/SKILL.md) |
-| `rn-dev-loop` | 7개 플레이북(`feature`, `bugfix`, `refactor`, `review`, `commit`, `hotfix`, `release`)으로 작업을 라우팅합니다. 조건부 설계 대안 비교, 자체 리뷰 전 diff 정리, `rn-code-review` 자체 리뷰, `PLAUSIBLE` 결함 실행 재현을 포함합니다. | [skills/rn-dev-loop/SKILL.md](skills/rn-dev-loop/SKILL.md) |
-| `rn-code-review` | 8개 관점(`A–H`) 수집과 반박 우선 독립 판정을 분리한 읽기 전용 코드 리뷰입니다. 소규모 변경 경량 경로, 암묵적 상태 머신 점검, 결정론적 스코프·샤딩 스크립트를 제공합니다. | [skills/rn-code-review/SKILL.md](skills/rn-code-review/SKILL.md) |
+| `rn-dev-loop` | 9개 플레이북(`feature`, `bugfix`, `refactor`, `spike-extract`, `subtract`, `review`, `commit`, `hotfix`, `release`)으로 작업을 라우팅합니다. 조건부 설계 대안 비교, 탐색 후 최소 PR 추출, 코드·테스트 감산, 자체 리뷰 전 diff 정리, `rn-code-review` 자체 리뷰, `PLAUSIBLE` 결함 실행 재현을 포함합니다. | [skills/rn-dev-loop/SKILL.md](skills/rn-dev-loop/SKILL.md) |
+| `rn-code-review` | 8개 관점(`A–H`) 수집과 반박 우선 독립 판정을 분리한 읽기 전용 코드 리뷰입니다. PR 설명 없이 diff만 대조하는 Cold Read, 소규모 변경 경량 경로, 암묵적 상태 머신 점검, 결정론적 스코프·샤딩 스크립트를 제공합니다. | [skills/rn-code-review/SKILL.md](skills/rn-code-review/SKILL.md) |
 | `rn-motion` | Reanimated 4(CSS 전환, `mass: 4` 함정, `scheduleOnRN`), Gesture Handler 3(Hook/Builder, SVG 제스처), 스크롤 연동 UI, `expo-haptics`, Reduce Motion 대응을 다룹니다. | [skills/rn-motion/SKILL.md](skills/rn-motion/SKILL.md) |
 | `rn-performance` | 중저가 Android를 우선으로 두고 시작 지연, 스크롤·입력 버벅임, 스트리밍·리스트 렌더 비용, 네이티브·JS 메모리 누수를 실측 근거로 진단합니다. | [skills/rn-performance/SKILL.md](skills/rn-performance/SKILL.md) |
 | `rn-dependency-upgrade` | `pnpm`·`npm`·`yarn`·`bun` 저장소의 Expo·RN 패키지를 4개 티어로 분류하고, `patches/*.patch` 대상 파일의 상류 버전 변경 여부와 OTA 런타임 지문 영향을 읽기 전용으로 점검합니다. | [skills/rn-dependency-upgrade/SKILL.md](skills/rn-dependency-upgrade/SKILL.md) |
@@ -67,6 +67,8 @@ node .agents/skills/rn-setup/scripts/detect-rn-project.mjs --json
 | [filter-changed-lines.mjs](skills/rn-code-review/scripts/filter-changed-lines.mjs) | `rg`·`git grep` 결과에서 `scope.json`의 변경 hunk 안쪽 매치만 남깁니다. |
 | [review-ledger.mjs](skills/rn-code-review/scripts/review-ledger.mjs) | 대규모 변경을 기능 단위 샤드로 분할하고, 소규모 변경 경로 대상 여부와 전 파일 리뷰 커버리지를 검증합니다. |
 | [score-state-signals.mjs](skills/rn-code-review/scripts/score-state-signals.mjs) | 암묵적 상태 머신 신호 밀도로 TS/TSX 파일의 점검 우선순위를 정렬합니다. |
+| [prepare-cold-read.mjs](skills/rn-code-review/scripts/prepare-cold-read.mjs) | PR 설명·브랜치명·커밋 메시지를 뺀 순수 diff와 경계 태그 번들을 만들어 독립 Cold Read 검증에 넘깁니다. |
+| [audit-test-suite.mjs](skills/rn-dev-loop/scripts/audit-test-suite.mjs) | 저장소 테스트 파일을 동작 검증·하네스·정적 문자열 검사로 분류하고 정리·감산 후보를 집계합니다. |
 | [audit-dependencies.mjs](skills/rn-dependency-upgrade/scripts/audit-dependencies.mjs) | outdated RN·Expo 패키지를 Tier 1~4로 분류하고 로컬 `patches/*.patch` 파일의 상류 diff를 확인합니다. |
 | [scan-native-changes.mjs](skills/rn-ota/scripts/scan-native-changes.mjs) | 스토어 빌드 기준선과 소스의 차이를 JS 전용·네이티브·패치 hunk 단위로 분류하고 Expo SDK 불일치를 차단합니다. |
 | [rollback-plan.mjs](skills/rn-ota/scripts/rollback-plan.mjs) | EAS Update 채널·런타임 이력을 읽기 전용으로 조회해 `update:republish` 또는 `update:roll-back-to-embedded` 명령을 생성합니다. |

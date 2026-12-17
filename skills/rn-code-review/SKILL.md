@@ -201,6 +201,10 @@ Except on the [Small Change Path](#small-change-path), delegate each group to a 
 
 Compare surviving verdicts against explicit current user decisions; reclassify deliberate non-defects as `REFUTED` and note the decision. Report only `CONFIRMED` and `PLAUSIBLE` survivors.
 
+### 4. Cold Read Verification (Non-Small Changes & Pre-PR)
+
+For changes that do not qualify for the [Small Change Path](#small-change-path) (or any branch/PR review), run an independent blind [Cold Read](references/cold-read.md) via `node <skills-dir>/rn-code-review/scripts/prepare-cold-read.mjs <mode>`: omit the PR title, description, branch name, and commit messages so a clean read-only context (preferring a second model when multi-model orchestration is available) describes what the diff actually does and which boundaries it touches. Grade alignment (`A`/`B`/`C`) against stated intent; any `C` mismatch blocks completion or PR submission until resolved and re-read. Record the grade and separation mode in `Rule Check`.
+
 ### Small Change Path
 
 A lighter judging path for small, self-contained local changes. It changes *who* judges, never *what* is read. Eligible only when both conditions hold:

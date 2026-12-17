@@ -29,6 +29,14 @@ When authorized to implement, own the verification loop directly:
 3. If fixes touch application code after self-review, re-run [rn-code-review](../../rn-code-review/SKILL.md) on the modified files before closing.
 4. Never shrink test scope, skip failing checks, or delete assertions to force a green run. Stop and report honestly if an external blocker prevents completion.
 
+## Fast Feedback Loops & Cross-Agent Guards
+
+Slow feedback destabilizes autonomous repair loops. When configuring local project tooling:
+- **Parallel + incremental typecheck**: In multi-app monorepos, run matched `tsc --noEmit` gates with bounded concurrency (typically 2) and pass `--incremental --tsBuildInfoFile <git-dir>/tsc-cache/<gate>.tsbuildinfo` so caches stay isolated per worktree without dirtying `git status`.
+- **Single-file post-edit lint/UI hook**: Wire a lightweight `PostToolUse` hook (for Claude Code) that runs the repo's fast single-file UI/lint check on edited app files and emits prompt-style diagnostics only when hard errors exist.
+- **Cross-agent Git `pre-push` guard**: Install a local `.git/hooks/pre-push` guard that blocks direct pushes or deletions on `main`/`master` unless explicitly overridden, so safety rules hold consistently across Claude Code, Codex, Gemini, Cursor, and terminal runs.
+- **Periodic test-suite subtraction**: Run `node <skills-dir>/rn-dev-loop/scripts/audit-test-suite.mjs` to identify oversized static-text tests and keep validation runtime fast.
+
 ## Runtime & Device Reality Check
 
 JS unit tests and component contract tests run in Node/Jest with mocked native modules—they **do not prove** real native layout, safe areas, keyboard avoidance, gesture arbitration, 60/120fps animations, image decoding, or OS-level behavior. For UI or flow changes, verify on an iOS simulator, Android emulator, or physical device when tooling is available, and explicitly disclose any unverified platform or scenario in the completion report.

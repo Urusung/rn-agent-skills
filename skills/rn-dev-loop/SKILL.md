@@ -1,6 +1,6 @@
 ---
 name: rn-dev-loop
-description: End-to-end engineering workflow router for React Native and Expo repositories (single-app or monorepo). Handles features, bugfixes, copy edits, refactors, reviews, commit prep, hotfixes, and release readiness through structured playbooks, optional pre-code design options, pre-review diff hygiene, mandatory rn-code-review self-review, plausible-finding execution proof, and real project validation gates. Stops at the plan for direction/plan-only requests, runs read-only rn-code-review for review-only requests, and executes full implementation + verification when implementation is requested.
+description: End-to-end engineering workflow router for React Native and Expo repositories (single-app or monorepo). Handles features, bugfixes, copy edits, refactors, spike-extract optimizations, deliberate subtraction, reviews, commit prep, hotfixes, and release readiness through structured playbooks, optional pre-code design options, pre-review diff hygiene, mandatory rn-code-review self-review with Cold Read, plausible-finding execution proof, and fast local validation gates. Stops at the plan for direction/plan-only requests, runs read-only rn-code-review for review-only requests, and executes full implementation + verification when implementation is requested.
 ---
 
 # RN Dev Loop
@@ -58,6 +58,8 @@ Classify the request before editing and open its playbook:
 | `feature` | New or changed user-visible behavior or UI | [feature.md](playbooks/feature.md) |
 | `bugfix` | Incorrect behavior, crash, data issue, regression | [bugfix.md](playbooks/bugfix.md) |
 | `refactor` | Structural change with intended behavior unchanged | [refactor.md](playbooks/refactor.md) |
+| `spike-extract` | Bold benchmarked optimization or structural proof-of-possibility followed by clean minimal PR extraction | [spike-extract.md](playbooks/spike-extract.md) |
+| `subtract` | Deliberate removal or consolidation of dead code, low-signal/redundant tests, unused tokens, or stale harness guards | [subtract.md](playbooks/subtract.md) |
 | `review` | Read-only review of changes, branch, PR, or paths | [review.md](playbooks/review.md) |
 | `commit` | Group and commit existing changes safely | [commit.md](playbooks/commit.md) |
 | `release` | Store build, submit, OTA eligibility, or release readiness | [release.md](playbooks/release.md) |
